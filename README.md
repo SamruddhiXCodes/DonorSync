@@ -1,124 +1,69 @@
-# 🎬 AI Netflix Data Analyzer
+# 🩸 DonorSync — Blood Donor Finder
 
-A premium AI-powered analytics dashboard for Netflix dataset exploration, built with Streamlit and Claude AI.
+A web application that helps users find available blood donors by blood group and city. If no exact match is found, it automatically suggests compatible donors based on blood group compatibility rules.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | ASP.NET Core MVC (.NET 10) |
+| Language | C# |
+| ORM | Entity Framework Core 9 |
+| Database | SQLite |
+| Frontend | Bootstrap 5, Razor Views |
+
+---
+
+## 🚀 How to Run
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/SamruddhiXCodes/DonorSync.git
+```
+
+**2. Open in Visual Studio**
+```
+Double-click BloodDonorFinder.csproj
+```
+
+**3. Setup database** in Package Manager Console
+```
+Add-Migration InitialCreate
+Update-Database
+```
+
+**4. Press F5** — app launches with 10 preloaded donors ✅
 
 ---
 
 ## ✨ Features
 
-| Feature | Description |
+- Search donors by Blood Group and City
+- Smart compatibility fallback — shows compatible donors if exact match not found
+- Register, Edit, Delete donors
+- Availability and Last Donation Date tracking
+
+---
+
+## 🧬 Blood Compatibility Table
+
+| Requested | Compatible Donors |
 |---|---|
-| 📤 **File Upload** | Drag-and-drop CSV upload with instant parsing |
-| 📊 **Dashboard** | 7+ interactive Plotly charts with dark Netflix theme |
-| 🤖 **AI Insights** | Claude-generated strategic business observations |
-| 💬 **AI Assistant** | Multi-turn chat to ask anything about your data |
-| 🔍 **Filter & Explore** | Dynamic filters + downloadable filtered results |
-| 📋 **Dataset Preview** | Column overview, missing values, first 10 rows |
+| A+ | A+, A-, O+, O- |
+| A- | A-, O- |
+| B+ | B+, B-, O+, O- |
+| B- | B-, O- |
+| AB+ | All groups |
+| AB- | A-, B-, AB-, O- |
+| O+ | O+, O- |
+| O- | O- only |
+
+> 💡 Try searching `AB-` in `Surat` to see the compatibility fallback in action.
 
 ---
 
-## 🚀 Quick Start
+## 🔐 Environment Setup
 
-### 1. Clone / Download
-
-```bash
-# Create project folder
-mkdir netflix-analyzer && cd netflix-analyzer
-# Copy app.py and requirements.txt here
-```
-
-### 2. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Set Your Anthropic API Key
-
-```bash
-# Option A — Environment variable (recommended)
-export ANTHROPIC_API_KEY="sk-ant-..."
-
-# Option B — Streamlit secrets
-# Create .streamlit/secrets.toml:
-# ANTHROPIC_API_KEY = "sk-ant-..."
-```
-
-### 4. Get the Dataset
-
-Download the **Netflix Movies and TV Shows** dataset from Kaggle:  
-👉 https://www.kaggle.com/datasets/shivamb/netflix-shows
-
-Save it as `netflix_titles.csv` in your project folder (or upload directly in the app).
-
-### 5. Run the App
-
-```bash
-streamlit run app.py
-```
-
-Open your browser at **http://localhost:8501**
-
----
-
-## 📁 Project Structure
-
-```
-netflix-analyzer/
-├── app.py              # Main application (all-in-one)
-├── requirements.txt    # Python dependencies
-└── README.md           # This file
-```
-
----
-
-## 🎨 Tech Stack
-
-- **Frontend**: Streamlit + Custom CSS (Netflix dark theme)
-- **Charts**: Plotly (interactive, dark-themed)
-- **AI**: Anthropic Claude Sonnet 4
-- **Data**: Pandas + NumPy
-- **Fonts**: Bebas Neue + Outfit (Google Fonts)
-
----
-
-## 💡 Expected Dataset Columns
-
-The app auto-detects columns (case-insensitive). Works best with:
-
-| Column | Description |
-|---|---|
-| `type` | Movie or TV Show |
-| `title` | Content title |
-| `director` | Director name(s) |
-| `country` | Production country |
-| `release_year` | Year of release |
-| `rating` | Content rating (PG, R, etc.) |
-| `duration` | Runtime (e.g. "90 min") |
-| `listed_in` | Genre(s) |
-
----
-
-## 🔧 Troubleshooting
-
-**Charts not showing?**  
-→ Ensure your CSV has the expected columns (see above)
-
-**AI features not working?**  
-→ Check your `ANTHROPIC_API_KEY` is set correctly
-
-**Slow loading?**  
-→ Large datasets (>100k rows) may take a few seconds — this is normal
-
----
-
-## 📸 App Pages
-
-1. **Upload Dataset** — Hero landing + file uploader
-2. **Dashboard** — KPI cards + 7 interactive charts + filter explorer
-3. **AI Insights** — Claude-generated business observations
-4. **AI Assistant** — Multi-turn data Q&A chatbot
-
----
-
-*Built with ❤️ using Streamlit + Claude AI*
+Copy `appsettings.example.json` and rename it to `appsettings.Development.json` then add your keys. This file is in `.gitignore` and will never be pushed to GitHub.
