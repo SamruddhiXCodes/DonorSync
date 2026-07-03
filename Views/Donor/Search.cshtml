@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Search Donors";
+    var bloodGroups = ViewBag.BloodGroups as List<string>;
+}
+
+<h2>🔍 Find a Blood Donor</h2>
+
+<form asp-action="Search" method="post" class="card p-4 shadow-sm">
+    <div class="row g-3">
+        <div class="col-md-5">
+            <label class="form-label">Blood Group</label>
+            <select name="bloodGroup" class="form-select" required>
+                <option value="">-- Select Blood Group --</option>
+                @foreach (var bg in bloodGroups)
+                {
+                    <option value="@bg">@bg</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">City</label>
+            <input type="text" name="city" class="form-control" placeholder="e.g. Ahmedabad" required />
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-danger w-100">Search</button>
+        </div>
+    </div>
+</form>
+
+<a asp-action="Index" class="btn btn-link mt-3">← Back to all donors</a>

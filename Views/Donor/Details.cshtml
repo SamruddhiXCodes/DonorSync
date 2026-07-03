@@ -1,0 +1,30 @@
+@model BloodDonorFinder.Models.Donor
+
+@{
+    ViewData["Title"] = "Donor Details";
+}
+
+<h2>Donor Details</h2>
+
+<div class="card p-4">
+    <dl class="row">
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">Blood Group</dt>
+        <dd class="col-sm-9"><span class="badge bg-danger">@Model.BloodGroup</span></dd>
+
+        <dt class="col-sm-3">City</dt>
+        <dd class="col-sm-9">@Model.City</dd>
+
+        <dt class="col-sm-3">Contact</dt>
+        <dd class="col-sm-9">@Model.ContactNumber</dd>
+
+        <dt class="col-sm-3">Available</dt>
+        <dd class="col-sm-9">@(Model.IsAvailable ? "Yes" : "No")</dd>
+
+        <dt class="col-sm-3">Last Donation</dt>
+        <dd class="col-sm-9">@(Model.LastDonationDate?.ToString("dd-MM-yyyy") ?? "N/A")</dd>
+    </dl>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
